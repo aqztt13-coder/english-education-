@@ -1,0 +1,6 @@
+{
+  "name": "WoodlandSprout",
+  "description": "A warm pastel educational web app for children ages 4-8 covering English phonics, letter tracing, matching games, and visual pre-math with a live Parent Dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
