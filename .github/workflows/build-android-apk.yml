@@ -38,21 +38,32 @@ jobs:
       - name: Install Android SDK packages
         run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
 
-      - name: Install JavaScript dependencies
-        run: npm install --no-audit --no-fund
+      - name: Install JavaScript dependencies & TTS Plugin
+        run: |
+          npm install --no-audit --no-fund --legacy-peer-deps
+          npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor-community/text-to-speech --no-audit --no-fund --legacy-peer-deps
 
       - name: Build web application
         run: npm run build
 
       - name: Generate Android project
-        run: npx cap add android
+        run: |
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
 
-      - name: Sync web assets to Android
+      - name: Sync web assets & plugins to Android
         run: npx cap sync android
+
+      - name: Lock Screen Orientation to Portrait
+        run: |
+          sed -i 's/android:name=".MainActivity"/android:name=".MainActivity" android:screenOrientation="portrait"/g' android/app/src/main/AndroidManifest.xml
 
       - name: Build Debug APK
         working-directory: android
-        run: ./gradlew assembleDebug --no-daemon
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
